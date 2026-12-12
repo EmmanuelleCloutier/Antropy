@@ -147,4 +147,13 @@ public partial class GridManager : Node2D
 		SetTileOwnership(new Vector2I(41, 40), ColonyType.Red);
 		SetTileOwnership(new Vector2I(42, 40), ColonyType.Red);
 	}
+	
+	public void UpdateTileFromWorldPosition(
+	Vector2 worldPosition,
+	ColonyType colony)
+	{
+		Vector2I gridPosition = WorldToGrid(worldPosition);
+
+		SetTileOwnership(gridPosition, colony);
+	}
 }

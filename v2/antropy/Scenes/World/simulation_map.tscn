@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://v6srds8ycsa2"]
 
 [ext_resource type="Script" uid="uid://ln5jdm5h7wjm" path="res://Scripts/World/GridManager.cs" id="1_vo3c8"]
+[ext_resource type="Script" uid="uid://c124ee4noy6rh" path="res://Scripts/Ants/TestAnt.cs" id="2_3p3p6"]
 
 [node name="SimulationMap" type="Node2D" unique_id=1724373640]
 
@@ -10,6 +11,10 @@ script = ExtResource("1_vo3c8")
 [node name="Colonies" type="Node2D" parent="." unique_id=2106275315]
 
 [node name="Ants" type="Node2D" parent="." unique_id=2070029135]
+
+[node name="TestAnt" type="Node2D" parent="Ants" unique_id=704356459 node_paths=PackedStringArray("Grid")]
+script = ExtResource("2_3p3p6")
+Grid = NodePath("../../Grid")
 
 [node name="Resources" type="Node2D" parent="." unique_id=656857734]
 
