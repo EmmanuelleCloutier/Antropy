@@ -11,6 +11,7 @@ public partial class GridManager : Node2D
 	public override void _Ready()
 	{
 		GenerateGrid();
+		//TestGrid();
 	}
 
 	public void GenerateGrid()
@@ -55,5 +56,62 @@ public partial class GridManager : Node2D
 				DrawRect(rect, new Color("#34422E"), false, 3.0f);
 			}
 		}
+	}
+	
+	public bool IsValidPosition(Vector2I gridPosition)
+	{
+		return gridPosition.X >= 0 &&
+			   gridPosition.X < GridWidth &&
+			   gridPosition.Y >= 0 &&
+			   gridPosition.Y < GridHeight;
+	}
+	
+	public Tile GetTile(Vector2I gridPosition)
+	{
+		if (_tiles == null || !IsValidPosition(gridPosition))
+			return null;
+
+		return _tiles[gridPosition.X, gridPosition.Y];
+	}
+	
+	public Vector2I WorldToGrid(Vector2 worldPosition)
+	{
+		Vector2 localPosition = ToLocal(worldPosition);
+
+		return new Vector2I(
+			Mathf.FloorToInt(localPosition.X / TileSize),
+			Mathf.FloorToInt(localPosition.Y / TileSize)
+		);
+	}
+	
+	public Vector2 GridToWorld(Vector2I gridPosition)
+	{
+		Vector2 localPosition = new Vector2(
+			gridPosition.X * TileSize + TileSize / 2.0f,
+			gridPosition.Y * TileSize + TileSize / 2.0f
+		);
+
+		return ToGlobal(localPosition);
+	}
+	
+	private void TestGrid()
+	{
+		GD.Print("=== GRID TESTS ===");
+
+		GD.Print($"Valid position: {IsValidPosition(new Vector2I(10, 10))}");
+
+		GD.Print($"Invalid position: {IsValidPosition(new Vector2I(50, 50))}");
+
+		GD.Print($"Negative position: {IsValidPosition(new Vector2I(-1, 0))}");
+
+		GD.Print($"WorldToGrid: {WorldToGrid(new Vector2(80, 48))}");
+
+		GD.Print($"GridToWorld: {GridToWorld(new Vector2I(2, 1))}");
+
+		Tile tile = GetTile(new Vector2I(5, 5));
+
+		GD.Print($"GetTile: {tile?.GridPosition}");
+
+		GD.Print($"Invalid tile is null: {GetTile(new Vector2I(50, 50)) == null}");
 	}
 }
