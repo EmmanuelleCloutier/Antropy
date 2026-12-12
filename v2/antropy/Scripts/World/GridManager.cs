@@ -12,6 +12,7 @@ public partial class GridManager : Node2D
 	{
 		GenerateGrid();
 		//TestGrid();
+		TestTileOwnership();
 	}
 
 	public void GenerateGrid()
@@ -52,7 +53,7 @@ public partial class GridManager : Node2D
 					new Vector2(TileSize, TileSize)
 				);
 
-				DrawRect(rect, new Color("#52634A"));
+				DrawRect(rect, _tiles[x, y].GetColor());
 				DrawRect(rect, new Color("#34422E"), false, 3.0f);
 			}
 		}
@@ -113,5 +114,37 @@ public partial class GridManager : Node2D
 		GD.Print($"GetTile: {tile?.GridPosition}");
 
 		GD.Print($"Invalid tile is null: {GetTile(new Vector2I(50, 50)) == null}");
+	}
+	
+	public void SetTileOwnership(
+	Vector2I gridPosition,
+	ColonyType colony)
+	{
+		Tile tile = GetTile(gridPosition);
+
+		if (tile == null)
+			return;
+
+		if (tile.Owner == colony)
+			return;
+
+		tile.SetOwner(colony);
+
+		QueueRedraw();
+	}
+	
+	private void TestTileOwnership()
+	{
+		SetTileOwnership(new Vector2I(10, 10), ColonyType.Gray);
+		SetTileOwnership(new Vector2I(11, 10), ColonyType.Gray);
+		SetTileOwnership(new Vector2I(12, 10), ColonyType.Gray);
+
+		SetTileOwnership(new Vector2I(25, 25), ColonyType.Yellow);
+		SetTileOwnership(new Vector2I(26, 25), ColonyType.Yellow);
+		SetTileOwnership(new Vector2I(27, 25), ColonyType.Yellow);
+
+		SetTileOwnership(new Vector2I(40, 40), ColonyType.Red);
+		SetTileOwnership(new Vector2I(41, 40), ColonyType.Red);
+		SetTileOwnership(new Vector2I(42, 40), ColonyType.Red);
 	}
 }
