@@ -19,12 +19,6 @@ public class Tile
 
 	public Color GetColor()
 	{
-		return Owner switch
-		{
-			ColonyType.Gray => new Color("#969CA3"),
-			ColonyType.Yellow => new Color("#E8C34A"),
-			ColonyType.Red => new Color("#CB5151"),
-			_ => new Color("#52634A")
-		};
+		return Colony.GetColonyColor(Owner);
 	}
 }

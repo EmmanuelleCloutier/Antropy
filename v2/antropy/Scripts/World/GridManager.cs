@@ -11,8 +11,9 @@ public partial class GridManager : Node2D
 	public override void _Ready()
 	{
 		GenerateGrid();
+		TestColony();
 		//TestGrid();
-		TestTileOwnership();
+		//TestTileOwnership();
 	}
 
 	public void GenerateGrid()
@@ -156,4 +157,32 @@ public partial class GridManager : Node2D
 
 		SetTileOwnership(gridPosition, colony);
 	}
+	
+	private void TestColony()
+	{
+		Colony colony = new Colony(ColonyType.Red);
+
+		GD.Print("=== COLONY TESTS ===");
+
+		GD.Print($"Name: {colony.Name}");
+		GD.Print($"Type: {colony.Type}");
+		GD.Print($"Initial population: {colony.AntCount}");
+
+		colony.RegisterAnt();
+		colony.RegisterAnt();
+		colony.RegisterAnt();
+
+		GD.Print($"Population after spawning: {colony.AntCount}");
+
+		colony.UnregisterAnt();
+
+		GD.Print($"Population after removal: {colony.AntCount}");
+
+		colony.UnregisterAnt();
+		colony.UnregisterAnt();
+		colony.UnregisterAnt();
+
+		GD.Print($"Minimum population: {colony.AntCount}");
+	}
+		
 }
