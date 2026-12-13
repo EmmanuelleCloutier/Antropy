@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ln5jdm5h7wjm" path="res://Scripts/World/GridManager.cs" id="1_vo3c8"]
 [ext_resource type="Script" uid="uid://c124ee4noy6rh" path="res://Scripts/Ants/TestAnt.cs" id="2_3p3p6"]
+[ext_resource type="Script" uid="uid://bex208ds7l18y" path="res://Scripts/Managers/ColonyManager.cs" id="2_jrcwd"]
 
 [node name="SimulationMap" type="Node2D" unique_id=1724373640]
 
@@ -9,6 +10,7 @@
 script = ExtResource("1_vo3c8")
 
 [node name="Colonies" type="Node2D" parent="." unique_id=2106275315]
+script = ExtResource("2_jrcwd")
 
 [node name="Ants" type="Node2D" parent="." unique_id=2070029135]
 

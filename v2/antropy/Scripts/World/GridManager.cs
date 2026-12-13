@@ -11,7 +11,7 @@ public partial class GridManager : Node2D
 	public override void _Ready()
 	{
 		GenerateGrid();
-		TestColony();
+		//TestColony();
 		//TestGrid();
 		//TestTileOwnership();
 	}
