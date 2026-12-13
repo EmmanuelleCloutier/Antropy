@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://v6srds8ycsa2"]
 
 [ext_resource type="Script" uid="uid://ln5jdm5h7wjm" path="res://Scripts/World/GridManager.cs" id="1_vo3c8"]
-[ext_resource type="Script" uid="uid://c124ee4noy6rh" path="res://Scripts/Ants/TestAnt.cs" id="2_3p3p6"]
 [ext_resource type="Script" uid="uid://bex208ds7l18y" path="res://Scripts/Managers/ColonyManager.cs" id="2_jrcwd"]
 
 [node name="SimulationMap" type="Node2D" unique_id=1724373640]
@@ -9,28 +8,11 @@
 [node name="Grid" type="Node2D" parent="." unique_id=590936067]
 script = ExtResource("1_vo3c8")
 
-[node name="Colonies" type="Node2D" parent="." unique_id=2106275315]
+[node name="Colonies" type="Node2D" parent="." unique_id=2106275315 node_paths=PackedStringArray("Grid")]
 script = ExtResource("2_jrcwd")
+Grid = NodePath("../Grid")
 
 [node name="Ants" type="Node2D" parent="." unique_id=2070029135]
-
-[node name="TestAntRed" type="Node2D" parent="Ants" unique_id=704356459 node_paths=PackedStringArray("Grid")]
-script = ExtResource("2_3p3p6")
-Grid = NodePath("../../Grid")
-
-[node name="TestAntGray" type="Node2D" parent="Ants" unique_id=136781629 node_paths=PackedStringArray("Grid")]
-script = ExtResource("2_3p3p6")
-Grid = NodePath("../../Grid")
-Colony = 1
-StartPosition = Vector2i(5, 25)
-MoveInterval = 0.2
-
-[node name="TestAntYellow" type="Node2D" parent="Ants" unique_id=613798703 node_paths=PackedStringArray("Grid")]
-script = ExtResource("2_3p3p6")
-Grid = NodePath("../../Grid")
-Colony = 2
-StartPosition = Vector2i(20, 5)
-MoveInterval = 0.3
 
 [node name="Resources" type="Node2D" parent="." unique_id=656857734]
 

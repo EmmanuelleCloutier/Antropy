@@ -5,12 +5,26 @@ public partial class ColonyManager : Node2D
 {
 	private readonly Dictionary<ColonyType, Colony> _colonies = new();
 
+	[Export] public GridManager Grid;
+
+	[Export] public Vector2I GrayNestPosition = new Vector2I(8, 8);
+
+	[Export] public Vector2I YellowNestPosition = new Vector2I(41, 8);
+
+	[Export] public Vector2I RedNestPosition = new Vector2I(25, 41);
+
 	public override void _Ready()
 	{
-		InitializeColonies();
-		TestColonyManager();
-	}
+		if (Grid == null)
+		{
+			GD.PushError("GridManager reference is missing.");
+			return;
+		}
 
+		InitializeColonies();
+
+		InitializeNests();
+	}
 	private void InitializeColonies()
 	{
 		_colonies.Clear();
@@ -59,24 +73,40 @@ public partial class ColonyManager : Node2D
 		return _colonies;
 	}
 	
-	private void TestColonyManager()
+	private void InitializeNests()
 	{
-		GD.Print("=== COLONY MANAGER TESTS ===");
-
-		GD.Print($"Gray exists: {HasColony(ColonyType.Gray)}");
-		GD.Print($"Yellow exists: {HasColony(ColonyType.Yellow)}");
-		GD.Print($"Red exists: {HasColony(ColonyType.Red)}");
-		GD.Print($"None exists: {HasColony(ColonyType.None)}");
-
-		Colony red = GetColony(ColonyType.Red);
-
-		GD.Print($"Retrieved colony: {red?.Name}");
-
-		CreateColony(ColonyType.Red);
-		CreateColony(ColonyType.None);
-
-		GD.Print($"Final colony count: {GetColonyCount()}");
-
-		GD.Print($"Invalid colony is null: {GetColony(ColonyType.None) == null}");
+		CreateNest(ColonyType.Gray, GrayNestPosition);
+		CreateNest(ColonyType.Yellow, YellowNestPosition);
+		CreateNest(ColonyType.Red, RedNestPosition);
 	}
+
+	private void CreateNest(
+		ColonyType type,
+		Vector2I gridPosition)
+	{
+		Colony colony = GetColony(type);
+
+		if (colony == null || colony.ColonyNest != null)
+			return;
+
+		if (!Grid.IsValidPosition(gridPosition))
+		{
+			GD.PushError($"Invalid nest position: {gridPosition}");
+			return;
+		}
+
+		Nest nest = new Nest();
+
+		nest.Name = $"{type}Nest";
+
+		AddChild(nest);
+
+		nest.Initialize(colony, gridPosition, Grid);
+
+		colony.AssignNest(nest);
+
+		GD.Print($"Nest created: {nest.Name} at {gridPosition}");
+	}
+	
+	
 }

@@ -11,9 +11,6 @@ public partial class GridManager : Node2D
 	public override void _Ready()
 	{
 		GenerateGrid();
-		//TestColony();
-		//TestGrid();
-		//TestTileOwnership();
 	}
 
 	public void GenerateGrid()
@@ -96,26 +93,7 @@ public partial class GridManager : Node2D
 		return ToGlobal(localPosition);
 	}
 	
-	private void TestGrid()
-	{
-		GD.Print("=== GRID TESTS ===");
-
-		GD.Print($"Valid position: {IsValidPosition(new Vector2I(10, 10))}");
-
-		GD.Print($"Invalid position: {IsValidPosition(new Vector2I(50, 50))}");
-
-		GD.Print($"Negative position: {IsValidPosition(new Vector2I(-1, 0))}");
-
-		GD.Print($"WorldToGrid: {WorldToGrid(new Vector2(80, 48))}");
-
-		GD.Print($"GridToWorld: {GridToWorld(new Vector2I(2, 1))}");
-
-		Tile tile = GetTile(new Vector2I(5, 5));
-
-		GD.Print($"GetTile: {tile?.GridPosition}");
-
-		GD.Print($"Invalid tile is null: {GetTile(new Vector2I(50, 50)) == null}");
-	}
+	
 	
 	public void SetTileOwnership(
 	Vector2I gridPosition,
@@ -134,21 +112,6 @@ public partial class GridManager : Node2D
 		QueueRedraw();
 	}
 	
-	private void TestTileOwnership()
-	{
-		SetTileOwnership(new Vector2I(10, 10), ColonyType.Gray);
-		SetTileOwnership(new Vector2I(11, 10), ColonyType.Gray);
-		SetTileOwnership(new Vector2I(12, 10), ColonyType.Gray);
-
-		SetTileOwnership(new Vector2I(25, 25), ColonyType.Yellow);
-		SetTileOwnership(new Vector2I(26, 25), ColonyType.Yellow);
-		SetTileOwnership(new Vector2I(27, 25), ColonyType.Yellow);
-
-		SetTileOwnership(new Vector2I(40, 40), ColonyType.Red);
-		SetTileOwnership(new Vector2I(41, 40), ColonyType.Red);
-		SetTileOwnership(new Vector2I(42, 40), ColonyType.Red);
-	}
-	
 	public void UpdateTileFromWorldPosition(
 	Vector2 worldPosition,
 	ColonyType colony)
@@ -158,31 +121,6 @@ public partial class GridManager : Node2D
 		SetTileOwnership(gridPosition, colony);
 	}
 	
-	private void TestColony()
-	{
-		Colony colony = new Colony(ColonyType.Red);
-
-		GD.Print("=== COLONY TESTS ===");
-
-		GD.Print($"Name: {colony.Name}");
-		GD.Print($"Type: {colony.Type}");
-		GD.Print($"Initial population: {colony.AntCount}");
-
-		colony.RegisterAnt();
-		colony.RegisterAnt();
-		colony.RegisterAnt();
-
-		GD.Print($"Population after spawning: {colony.AntCount}");
-
-		colony.UnregisterAnt();
-
-		GD.Print($"Population after removal: {colony.AntCount}");
-
-		colony.UnregisterAnt();
-		colony.UnregisterAnt();
-		colony.UnregisterAnt();
-
-		GD.Print($"Minimum population: {colony.AntCount}");
-	}
+	
 		
 }

@@ -9,6 +9,8 @@ public class Colony
 	public Color ColonyColor { get; }
 
 	public int AntCount { get; private set; }
+	
+	public Nest ColonyNest { get; private set; }
 
 	public Colony(ColonyType type)
 	{
@@ -40,5 +42,10 @@ public class Colony
 			ColonyType.Red => new Color("#CB5151"),
 			_ => new Color("#52634A")
 		};
+	}
+	
+	public void AssignNest(Nest nest)
+	{
+		ColonyNest = nest;
 	}
 }
